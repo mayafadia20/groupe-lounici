@@ -203,14 +203,20 @@
     <section class="panel contact" id="contact">
       <div class="login">
         <h2 class="h-lead" data-i18n="contact_title">Discutons de vos enjeux.<br>Planifions un premier échange.</h2>
-        <form class="contact-form" action="mailto:info@lounici.ca" method="post" enctype="text/plain">
-          <label class="field"><span class="small" data-i18n="f_name">Nom</span><input type="text" name="nom" required></label>
-          <label class="field"><span class="small" data-i18n="f_email">Courriel</span><input type="email" name="courriel" required></label>
+        <!-- envoi par Web3Forms (api.web3forms.com) : le courriel arrive à l'adresse liée à la clé d'accès -->
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="CLE_WEB3FORMS_A_REMPLACER">
+          <input type="hidden" name="subject" value="Nouveau message du site lounici.ca">
+          <input type="hidden" name="from_name" value="Site lounici.ca">
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="field"><span class="small" data-i18n="f_name">Nom</span><input type="text" name="name" required></label>
+          <label class="field"><span class="small" data-i18n="f_email">Courriel</span><input type="email" name="email" required></label>
           <label class="field"><span class="small" data-i18n="f_company">Entreprise</span><input type="text" name="entreprise"></label>
           <label class="field"><span class="small" data-i18n="f_problem">Votre besoin ou votre projet, en quelques mots</span><textarea name="message" rows="3"></textarea></label>
           <div class="form-foot">
             <button type="submit" class="btn btn-black" data-i18n="f_send">Envoyer</button>
           </div>
+          <p class="form-msg" hidden role="status"></p>
         </form>
       </div>
       <div class="site-foot">

@@ -277,6 +277,8 @@ h3 { font-size: clamp(18px, 1.6vw, 24px); }
 }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
 .field textarea { resize: vertical; }
+.form-msg { margin-top: 4px; padding: 12px 14px; border-radius: var(--r); background: var(--grey); color: var(--ink-2); }
+.botcheck { display: none; }
 .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
 
 /* ── Portail client : page des outils ── */

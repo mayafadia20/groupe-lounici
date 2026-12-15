@@ -60,6 +60,9 @@
       "f_company": "Company",
       "f_problem": "Your need or project, in a few words",
       "f_send": "Send",
+      "f_sending": "Sending…",
+      "f_sent": "Thank you, your message has been sent. We will get back to you shortly.",
+      "f_error": "The message could not be sent. Please write to us at maya@lounici.ca.",
       "foot_top": "Back to top ↑",
       "close": "Close",
       "modal_title": "Welcome, log in to<br>your account.",
@@ -167,6 +170,32 @@
     });
     document.addEventListener("click", () => setMega(false));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMega(false); });
+  }
+
+  // Formulaire de contact : envoi à Web3Forms sans quitter la page, message de confirmation sous le bouton
+  const contactForm = document.querySelector(".contact-form");
+  if (contactForm) {
+    const msg = contactForm.querySelector(".form-msg");
+    const btn = contactForm.querySelector("button[type=submit]");
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (contactForm.querySelector(".botcheck").checked) return;
+      btn.disabled = true; btn.textContent = t("f_sending", "Envoi…");
+      msg.hidden = true;
+      try {
+        const data = Object.fromEntries(new FormData(contactForm).entries());
+        delete data.botcheck;
+        const r = await fetch(contactForm.action, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error(j.message || r.statusText);
+        contactForm.reset();
+        msg.textContent = t("f_sent", "Merci, votre message a bien été envoyé. Nous vous répondrons rapidement.");
+      } catch (_) {
+        msg.textContent = t("f_error", "Le message n’a pas pu être envoyé. Écrivez-nous à maya@lounici.ca.");
+      }
+      msg.hidden = false;
+      btn.disabled = false; btn.textContent = t("f_send", "Envoyer");
+    });
   }
 
   // Portail client : la fenêtre de connexion s'ouvre au clic sur « Client Portal »
