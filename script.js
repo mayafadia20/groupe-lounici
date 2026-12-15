@@ -12,7 +12,6 @@
       "nav_expertise": "Our expertise",
       "nav_about": "About us",
       "nav_contact": "Contact us",
-      "nav_portal": "Client portal",
       "nav_toggle": "Open menu",
       "lang_label": "Language",
       "mega_title": "Our expertise <span aria-hidden=\"true\">→</span>",
