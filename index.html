@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 
@@ -222,13 +222,23 @@
       <div class="site-foot">
         <a class="brand brand-hero" href="#top" aria-label="Groupe Lounici — accueil" data-i18n-attr="aria-label=brand_home"><img src="assets/logo-blanc.png" alt="Groupe Lounici" class="brand-mark"><span class="brand-name" aria-hidden="true">Groupe Lounici</span></a>
         <span class="small">© <span id="year"></span> Groupe Lounici · Montréal, Québec</span>
+        <a class="small" href="confidentialite.html" data-i18n="foot_privacy">Confidentialité</a>
         <a class="small" href="#top" data-i18n="foot_top">Haut de page ↑</a>
       </div>
     </section>
 
   </main>
 
-  <script src="script.js?v=18"></script>
+  <!-- Loi 25 : la mesure de fréquentation (anonyme, sans adresse IP ni témoin) ne démarre qu'après l'accord du visiteur -->
+  <div class="consent" id="consent" hidden role="dialog" aria-live="polite" aria-label="Mesure de fréquentation" data-i18n-attr="aria-label=consent_label">
+    <p class="small" data-i18n="consent_text">Ce site mesure sa fréquentation de façon anonyme (page vue, provenance, appareil), sans témoin ni adresse IP. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-black" data-consent="oui" data-i18n="consent_yes">Accepter</button>
+      <button type="button" class="btn" data-consent="non" data-i18n="consent_no">Refuser</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=19"></script>
 </body>
 </html>
 
