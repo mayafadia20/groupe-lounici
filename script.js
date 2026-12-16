@@ -4,7 +4,6 @@
   // Fonction « site » de l'ERP (dépôt groupe-lounici-erp, supabase/functions/site) : reçoit le formulaire de contact
   // (→ prospect dans le CRM) et les visites anonymes acceptées par le visiteur (→ fréquentation dans le CRM).
   const SITE_API = "https://afcwntgvmpkulngcueaq.supabase.co/functions/v1/site";
-  const CONSENT_KEY = "frequentation";
   const postSite = (body) => fetch(SITE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true });
   // ── Langue : français par défaut, anglais au clic sur « EN ». Le choix est mémorisé (localStorage)
   //    et suivi sur toutes les pages. Le français vit dans le HTML ; l'anglais dans ce dictionnaire.
@@ -69,10 +68,6 @@
       "f_sent": "Thank you, your message has been sent. We will get back to you shortly.",
       "f_error": "The message could not be sent. Please write to us at maya@lounici.ca.",
       "foot_privacy": "Privacy",
-      "consent_label": "Audience measurement",
-      "consent_text": "This site measures its audience anonymously (page viewed, source, device), with no cookies and no IP address. <a href=\"confidentialite.html\">Learn more</a>",
-      "consent_yes": "Accept",
-      "consent_no": "Decline",
       "foot_top": "Back to top ↑",
       "close": "Close",
       "modal_title": "Welcome, log in to<br>your account.",
@@ -211,9 +206,8 @@
     });
   }
 
-  // Mesure de fréquentation (Loi 25) : bandeau tant que le visiteur n'a pas choisi ; une visite anonyme envoyée
-  // par page vue seulement après « Accepter ». Identifiant de session aléatoire (sessionStorage), ni témoin ni adresse IP.
-  const consent = document.getElementById("consent");
+  // Mesure de fréquentation : une visite anonyme par page vue (identifiant de session aléatoire dans sessionStorage,
+  // ni témoin ni adresse IP). Rien n'est envoyé quand la page est ouverte en local (file:).
   function visite() {
     let session = "";
     try { session = sessionStorage.getItem("visite") || ""; if (!session) { session = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sessionStorage.setItem("visite", session); } } catch (_) {}
@@ -223,16 +217,7 @@
     let fuseau = ""; try { fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
     postSite({ type: "visite", session, page: location.pathname, source, appareil, langue: navigator.language || "", fuseau }).catch(() => {});
   }
-  let choix = ""; try { choix = localStorage.getItem(CONSENT_KEY) || ""; } catch (_) {}
-  if (choix === "oui" && location.protocol !== "file:") visite();
-  if (consent && !choix) {
-    consent.hidden = false;
-    consent.querySelectorAll("[data-consent]").forEach((b) => b.addEventListener("click", () => {
-      try { localStorage.setItem(CONSENT_KEY, b.dataset.consent); } catch (_) {}
-      consent.hidden = true;
-      if (b.dataset.consent === "oui" && location.protocol !== "file:") visite();
-    }));
-  }
+  if (location.protocol !== "file:") visite();
 
   // Portail client : la fenêtre de connexion s'ouvre au clic sur « Client Portal »
   // et se ferme par la croix, un clic sur le fond assombri ou la touche Échap
