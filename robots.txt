@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /portail.html
+Disallow: /lens.html
+
+Sitemap: https://lounici.ca/sitemap.xml

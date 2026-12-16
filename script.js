@@ -9,7 +9,7 @@
   //    et suivi sur toutes les pages. Le français vit dans le HTML ; l'anglais dans ce dictionnaire.
   //    data-i18n="cle" traduit le contenu ; data-i18n-attr="attr=cle;attr2=cle2" traduit des attributs.
   const EN = {
-      "title_home": "Home | Groupe Lounici",
+      "title_home": "Groupe Lounici | Strategy and operational excellence consulting, Montréal",
       "meta_desc": "Groupe Lounici is a problem-solving and continuous-improvement firm: mergers and acquisitions, strategy, system implementation, structural change. Results within the first 30 days.",
       "brand_home": "Groupe Lounici — home",
       "nav_label": "Main navigation",
